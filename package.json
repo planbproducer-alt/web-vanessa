@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "description": "Web tipo app del porfolio de Vanessa Florentin Arquitectura",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js"
 }
