@@ -1,0 +1,14 @@
+Cómo publicar esta web en Wanno (Mac)
+
+1. Descomprimí este zip (doble clic). Queda la carpeta "web-vanessa".
+2. Abrí la app Terminal y pegá estas líneas, una por una:
+
+   curl -fsSL https://wanno.dev/cli/install.sh | bash
+   cd ~/Downloads/web-vanessa
+   wanno login
+   wanno deploy
+
+3. "wanno login" abre el navegador para que inicies sesión y apruebes.
+4. Al terminar "wanno deploy" te muestra la dirección de la web publicada.
+
+Para probarla antes en tu Mac: node server.js  y abrí http://localhost:8080

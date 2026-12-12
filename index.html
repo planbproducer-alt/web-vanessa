@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vanessa Florentin Arquitectura</title>
+<meta name="claude:search" content="Web tipo app del estudio de una arquitecta en Asunción, Paraguay. Muestra su portafolio de viviendas, edificios, oficinas, comercios y stands con galerías de fotos, sus servicios profesionales y un formulario para pedir presupuesto por WhatsApp. Diseño móvil con barra de pestañas inferior, en azul marino y blanco.">
+<meta name="theme-color" content="#2d4686">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--navy:#2d4686;--navy2:#22376b;
+--bg:light-dark(#ffffff,#0e1424);--soft:light-dark(#eef2fa,#18213a);--card:light-dark(#ffffff,#141c31);
+--ink:light-dark(#141a2b,#eef1f8);--mute:light-dark(#5b6378,#a4adc4);--line:light-dark(#dfe4ef,#273152);
+--brand:light-dark(#2d4686,#9fb6ee);--sky:#a9c0f5}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-weight:500;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.logo{display:block;background:currentColor;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;aspect-ratio:624/426}
+.mark{display:block;background:currentColor;-webkit-mask:url(img/mark.png) center/contain no-repeat;mask:url(img/mark.png) center/contain no-repeat;aspect-ratio:2/1}
+
+/* top bar */
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
+.bar{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .mark{width:44px}
+.brand b{font-weight:500;font-size:15px;letter-spacing:.04em;line-height:1.1}
+.brand small{display:block;font-weight:300;font-size:13px;opacity:.8}
+.bar nav{margin-inline-start:auto;display:none;gap:4px}
+.bar nav a{text-decoration:none;padding:10px 14px;border-radius:99px;font-size:15px}
+.bar nav a[aria-current]{background:rgba(255,255,255,.16)}
+.wa-top{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--navy);text-decoration:none;font-weight:500;padding:9px 14px;border-radius:99px;font-size:14px;min-height:40px}
+@media(min-width:900px){.bar nav{display:flex}.wa-top{margin-inline-start:8px}}
+
+/* tab bar */
+.tabs{position:fixed;inset:auto 0 0 0;z-index:30;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs a{display:grid;justify-items:center;gap:2px;text-decoration:none;color:var(--mute);font-size:13px;padding:6px 0;border-radius:14px;min-height:52px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current]{color:var(--brand);font-weight:500}
+.tabs a[aria-current] svg{stroke-width:2.2}
+@media(min-width:900px){.tabs{display:none}body{padding-bottom:0}}
+
+main{max-width:1240px;margin:auto;padding:0 16px}
+section[data-view]{display:none;padding:20px 0 40px;animation:in .35s ease}
+section[data-view].on{display:block}
+#v-inicio{padding-top:0}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* home */
+.hero{position:relative;margin:0 -16px;min-height:min(78vh,640px);display:grid;align-items:end;color:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,40,85,.55),rgba(20,30,60,.1) 30%,rgba(20,30,60,.15) 45%,rgba(25,40,85,.94))}
+.hero>div{position:relative;z-index:1;padding:28px 20px 30px;max-width:760px}
+.hero .logo{width:min(170px,42vw);color:#fff;margin-bottom:22px}
+.hero h1{font-size:clamp(32px,6vw,52px);font-weight:400}
+.hero p{font-size:17px;max-width:34em;opacity:.92;margin:12px 0 20px;font-weight:300}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;text-decoration:none;font-weight:500;border:0;font-size:16px}
+.btn.w{background:#fff;color:var(--navy)}
+.btn.o{border:1.5px solid rgba(255,255,255,.7);color:#fff;background:transparent}
+.btn.n{background:var(--navy);color:#fff}
+.btn svg{width:20px;height:20px;fill:currentColor}
+.facts{margin:0 -16px;background:var(--navy);color:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;padding:18px 8px}
+.facts b{display:block;font-size:clamp(26px,5vw,40px);font-weight:400;line-height:1}
+.facts span{font-size:13px;opacity:.85}
+.h2row{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 14px}
+.h2row h2{font-size:clamp(26px,4vw,38px)}
+.h2row a{color:var(--brand);font-weight:500;text-decoration:none;white-space:nowrap;padding:8px 0}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,340px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.quote{margin:38px 0 0;padding:26px 22px;background:var(--soft);border-radius:22px;font-size:clamp(20px,3vw,26px);font-weight:300;line-height:1.35}
+.quote cite{display:block;margin-top:12px;font-size:15px;font-style:normal;color:var(--mute)}
+
+/* project cards */
+.card{position:relative;display:block;text-decoration:none;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .5s}
+.card:hover img{transform:scale(1.04)}
+.card div{padding:12px 14px 14px}
+.card h3{font-size:19px}
+.card p{margin:3px 0 0;color:var(--mute);font-size:14px}
+.card .tag{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);color:var(--navy);font-size:13px;font-weight:500;padding:4px 10px;border-radius:99px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.vh{font-size:clamp(30px,5vw,46px);margin:6px 0 6px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:40em}
+
+/* detail sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;display:none;overscroll-behavior:contain}
+.sheet.on{display:block;animation:up .3s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet .top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.sheet .top b{font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sin{max-width:1100px;margin:auto;padding:0 0 40px}
+.gal{position:relative}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#0e1424}
+.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;height:min(68vh,640px)}
+.slides img{max-height:100%;width:100%;height:100%;object-fit:contain}
+.gal .ib{position:absolute;top:50%;translate:0 -50%;background:rgba(255,255,255,.9);color:#141a2b;border:0}
+.gal .prev{left:10px}.gal .next{right:10px}
+.count{position:absolute;bottom:10px;right:12px;background:rgba(0,0,0,.55);color:#fff;font-size:13px;padding:3px 10px;border-radius:99px}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.thumbs button{flex:none;width:64px;height:48px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none}
+.thumbs button[aria-current]{border-color:var(--brand)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.info{padding:10px 16px}
+.info h2{font-size:clamp(28px,5vw,42px)}
+.info .kind{color:var(--brand);font-weight:500;margin:6px 0 16px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 18px}
+.meta div{background:var(--soft);border-radius:14px;padding:10px 12px}
+.meta span{display:block;font-size:13px;color:var(--mute)}
+.meta b{font-weight:500}
+.info p{max-width:42em;font-size:17px}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.svc div{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:20px;background:var(--soft)}
+.svc i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:500}
+.svc h3{font-size:19px}
+.svc p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.about{display:grid;gap:22px;margin-top:36px;align-items:center}
+.about img{width:100%;max-width:340px;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.about ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.about li{padding:12px 14px;border-inline-start:3px solid var(--navy);background:var(--soft);border-radius:0 14px 14px 0}
+.about li span{display:block;color:var(--mute);font-size:14px}
+@media(min-width:760px){.about{grid-template-columns:340px 1fr;gap:40px}}
+
+/* contact */
+.cbox{display:grid;gap:18px}
+@media(min-width:860px){.cbox{grid-template-columns:1fr 1fr;align-items:start}}
+.clist{display:grid;gap:10px}
+.clist a,.clist div{display:flex;gap:14px;align-items:center;padding:16px;border-radius:18px;background:var(--soft);text-decoration:none}
+.clist svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.clist span{display:block;font-size:13px;color:var(--mute)}
+.clist b{font-weight:500;overflow-wrap:anywhere}
+form{background:var(--navy);color:#fff;border-radius:24px;padding:22px;display:grid;gap:12px}
+form h3{font-size:24px}
+form p{margin:0;opacity:.85;font-size:15px}
+label{display:grid;gap:5px;font-size:14px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:0;background:#fff;color:#141a2b;width:100%}
+textarea{min-height:96px;resize:vertical}
+form .btn{background:#fff;color:var(--navy);width:100%}
+.note{font-size:13px;opacity:.8}
+footer{background:var(--navy);color:#fff;text-align:center;padding:30px 16px calc(30px + 76px);margin-top:20px}
+footer .logo{width:150px;margin:0 auto 12px}
+footer p{margin:4px 0;font-size:14px;opacity:.85}
+@media(min-width:900px){footer{padding-bottom:30px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar">
+  <a class="brand" href="#inicio" aria-label="Inicio"><span class="mark" aria-hidden="true"></span><span><b>VANESSA FLORENTIN</b><small>Arquitectura</small></span></a>
+  <nav aria-label="Secciones">
+   <a href="#inicio">Inicio</a><a href="#proyectos">Proyectos</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a>
+  </nav>
+  <a class="wa-top" id="waTop" href="https://wa.me/595983483327">WhatsApp</a>
+ </div>
+</header>
+
+<main>
+ <section data-view="inicio" id="v-inicio">
+  <div class="hero">
+   <img src="img/tecnoedil-1.jpg" alt="Casa de campo con galería abierta y jardín en Villa Franca">
+   <div>
+    <span class="logo" role="img" aria-label="Vanessa Florentin Arquitectura"></span>
+    <h1>Espacios habitables pensados para su uso y su entorno</h1>
+    <p>Proyecto, dirección de obra, construcción y tasaciones en Asunción y alrededores.</p>
+    <div class="btns"><a class="btn w" href="#proyectos">Ver proyectos</a><a class="btn o" href="#contacto">Pedir presupuesto</a></div>
+   </div>
+  </div>
+  <div class="facts">
+   <div><b id="nProj">15</b><span>proyectos</span></div>
+   <div><b>2016</b><span>arquitecta UNA</span></div>
+   <div><b>N° 3609</b><span>perito fiscal</span></div>
+  </div>
+  <div class="h2row"><h2>Proyectos destacados</h2><a href="#proyectos">Ver todos</a></div>
+  <div class="rail" id="featured"></div>
+  <div class="h2row"><h2>Qué hago</h2><a href="#servicios">Servicios</a></div>
+  <div class="svc" id="svcHome"></div>
+  <blockquote class="quote">“La arquitectura es el arte de crear espacios habitables que respondan al uso y al entorno que lo rodea.”<cite>Vanessa Florentin</cite></blockquote>
+ </section>
+
+ <section data-view="proyectos" id="v-proyectos">
+  <h1 class="vh">Proyectos</h1>
+  <p class="lead">Viviendas, edificios, oficinas, comercios y stands. Tocá un proyecto para ver todas sus fotos.</p>
+  <div class="chips" id="chips" role="toolbar" aria-label="Filtrar proyectos"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+
+ <section data-view="servicios" id="v-servicios">
+  <h1 class="vh">Servicios</h1>
+  <p class="lead">Acompañamiento completo, desde la primera idea hasta la entrega de la obra.</p>
+  <div class="svc" id="svcAll"></div>
+  <div class="about">
+   <img src="img/vanessa.jpg" alt="Retrato de Vanessa Florentin">
+   <div>
+    <h2 style="font-size:clamp(26px,4vw,38px)">Sobre Vanessa</h2>
+    <ul>
+     <li>Arquitecta<span>Universidad Nacional de Asunción, 2016</span></li>
+     <li>Tasación y avaluación de inmuebles<span>FIUNA, 2019</span></li>
+     <li>Perito fiscal, matrícula N° 3609<span>Corte Suprema de Justicia</span></li>
+     <li>Bachiller técnico en diseño gráfico<span>Colegio Santa Teresa de Jesús</span></li>
+    </ul>
+    <div class="btns" style="margin-top:18px"><a class="btn n" href="#contacto">Hablemos de tu proyecto</a></div>
+   </div>
+  </div>
+ </section>
+
+ <section data-view="contacto" id="v-contacto">
+  <h1 class="vh">Contacto</h1>
+  <p class="lead">Contame qué tenés en mente y te respondo a la brevedad.</p>
+  <div class="cbox">
+   <div class="clist">
+    <a id="waLink" href="https://wa.me/595983483327"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1-1.2 2 .9c-.2 1.3-1.3 2-2.5 1.8A7 7 0 0 1 8 9.5C7.8 8.3 8.5 7.2 9.8 7l.9 2z"/></svg><p style="margin:0"><span>WhatsApp y teléfono</span><b>+595 983 483 327</b></p></a>
+    <a href="mailto:vssarquitectura@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><p style="margin:0"><span>Correo</span><b>vssarquitectura@gmail.com</b></p></a>
+    <div><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><p style="margin:0"><span>Estudio</span><b>R. I 2 Ytororó N° 1006, Asunción, Paraguay</b></p></div>
+   </div>
+   <form id="quote">
+    <h3>Pedir presupuesto</h3>
+    <p>Completá estos datos y se arma el mensaje para enviarlo por WhatsApp.</p>
+    <label>Tu nombre<input id="fName" autocomplete="name" required></label>
+    <label>Tipo de trabajo<select id="fType"></select></label>
+    <label>Ubicación de la obra<input id="fPlace" placeholder="Ej.: Lambaré"></label>
+    <label>Contame un poco más<textarea id="fMsg" placeholder="Metros aproximados, plazos, ideas…"></textarea></label>
+    <a class="btn" id="fSend" href="https://wa.me/595983483327">Enviar por WhatsApp</a>
+    <span class="note">Se abre WhatsApp con el mensaje listo; nada se envía hasta que lo confirmes allí.</span>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <span class="logo" aria-hidden="true"></span>
+ <p>Asunción, Paraguay · +595 983 483 327 · vssarquitectura@gmail.com</p>
+</footer>
+
+<nav class="tabs" aria-label="Navegación">
+ <a href="#inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Inicio</a>
+ <a href="#proyectos"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Proyectos</a>
+ <a href="#servicios"><svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-5h6v5"/><path d="M9 11h6"/></svg>Servicios</a>
+ <a href="#contacto"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Contacto</a>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+ <div class="top"><button class="ib" id="sClose" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><b id="sBar"></b></div>
+ <div class="sin">
+  <div class="gal">
+   <div class="slides" id="slides" tabindex="0" aria-label="Fotos del proyecto"></div>
+   <button class="ib prev" id="sPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <button class="ib next" id="sNext" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+   <span class="count" id="sCount"></span>
+  </div>
+  <div class="thumbs" id="thumbs"></div>
+  <div class="info">
+   <h2 id="sTitle"></h2>
+   <div class="kind" id="sKind"></div>
+   <div class="meta" id="sMeta"></div>
+   <p id="sText"></p>
+   <div class="btns" style="margin-top:20px"><a class="btn n" id="sAsk" href="#contacto">Quiero algo así</a></div>
+  </div>
+ </div>
+</div>
+
+<script>
+{
+const WA='595983483327';
+const P=[
+ {id:'tecnoedil',t:'Casa de Campo Tecnoedil',k:'Vivienda unifamiliar',c:'viviendas',n:3,m:{Uso:'Casa de verano',Ubicación:'Villa Franca, Alberdi',Pisos:'1'},d:'Vivienda con acceso a los dormitorios en suite desde un corredor multiuso que balconea al río Paraguay. Piscina y quincho integrados al comedor, estar y cocina. Fiscalización para la constructora Nortec. Espacios amplios de recreación y totalmente cercado.',f:1},
+ {id:'gala',t:'Edificio Gala Dalí',k:'Edificio de departamentos',c:'edificios',n:5,m:{Uso:'Residencial',Ubicación:'Barrio Jara, Asunción',Pisos:'5 más terraza',Estacionamiento:'En dos niveles'},d:'Dos bloques de departamentos en altura. Proyecto traído de profesionales de Argentina con ajustes de intervención. Consta de monoambientes y departamentos de uno y dos dormitorios, todos con parrilla y cocina equipada. Cada torre cuenta con terraza multiuso y una piscina compartida.',f:1,cover:3},
+ {id:'alison',t:'Vivienda Alison y Guillermo',k:'Vivienda unifamiliar',c:'viviendas',n:3,m:{Uso:'Residencial',Ubicación:'Lambaré',Pisos:'2 niveles'},d:'Diseño y construcción de espacios según las necesidades de los propietarios y las características propias del terreno. La idea central era una forma minimalista, con buena iluminación y funcionalidad.',cover:3},
+ {id:'valiente',t:'Edificio Sr. Valiente',k:'Edificio de departamentos',c:'edificios',n:3,m:{Uso:'Residencial',Ubicación:'Mariano Roque Alonso',Pisos:'Planta baja más 2'},d:'Proyecto y desarrollo de departamentos de dos dormitorios, espejados, con la circulación en el centro. En la planta baja se generó un local comercial multiuso con baño y salida independiente a la calle. El estacionamiento se desarrolló en el fondo del terreno.',f:1},
+ {id:'carmelitas',t:'Clínica Carmelitas',k:'Clínica de tratamientos estéticos',c:'oficinas',n:4,m:{Uso:'Consultorios',Ubicación:'Barrio Las Lomas, Asunción',Pisos:'2 niveles'},d:'Remodelación con ajustes de funcionalidad. El cliente buscaba espacios más livianos, con mucha claridad, y un mismo piso en planta baja y alta para que todo se lea como un conjunto. Las puertas de los consultorios son de vidrio templado, y el consultorio de procedimientos menores tiene pintura lavable y zócalo sanitario de PVC.'},
+ {id:'matrisa',t:'Oficina Matrisa',k:'Oficina corporativa',c:'oficinas',n:4,m:{Uso:'Oficina',Ubicación:'Edificio The Top, Asunción',Piso:'11'},d:'Remodelación y nueva distribución de espacios. Fiscalización con planos técnicos para las readecuaciones. Cambio completo de cielorraso, iluminación y distribución eléctrica, piso vinílico, puertas internas nuevas y equipamiento nuevo para optimizar al máximo los espacios.',f:1,cover:2},
+ {id:'gabriela',t:'Vivienda Gabriela y Blas',k:'Remodelación de vivienda unifamiliar',c:'viviendas',n:3,m:{Uso:'Residencial',Ubicación:'Grupo habitacional Aeropuerto',Pisos:'2 niveles'},d:'Proyecto y desarrollo de la remodelación y redistribución de una vivienda existente. Fiscalización y construcción conforme a los plazos establecidos. Se lograron espacios más amplios, con mayor confort y funcionalidad.',f:1,cover:3},
+ {id:'multimar-of',t:'Oficinas Multimar Paraguay',k:'Remodelación de oficina corporativa',c:'oficinas',n:4,m:{Uso:'Oficina',Ubicación:'Centro de Asunción',Piso:'11'},d:'Redistribución de ambientes. Remodelación completa de los espacios y del equipamiento según las nuevas necesidades del cliente, dentro de los metros cuadrados existentes.'},
+ {id:'stand-multimar',t:'Stand Multimar',k:'Stand para evento',c:'stands',n:4,m:{Lugar:'Talleyrand Costanera',Evento:'Expo Logística',Duración:'2 días'},cover:2,d:'Evento anual. La idea del stand fue usar materiales similares a los que la empresa usa en su trabajo diario y comunicar fuerza y mucho movimiento en el mercado.',f:1},
+ {id:'boehringer',t:'Stand Boehringer',k:'Stand para evento',c:'stands',n:3,m:{Lugar:'FADA UNA',Ubicación:'San Lorenzo',Evento:'Congreso de estudiantes de veterinaria'},d:'La idea del stand fue generar impacto de marca con muchas imágenes explicativas de cada producto y un espacio dinámico y libre que invite a las personas a entrar.',cover:2},
+ {id:'orue',t:'Casa de campo Orué',k:'Vivienda unifamiliar',c:'viviendas',n:4,m:{Uso:'Casa de verano',Ubicación:'Benjamín Aceval, Chaco'},d:'Anteproyecto y proyecto ejecutivo de una vivienda de 3 dormitorios y 3 baños, con galería frontal y terraza multiuso. Espacios amplios y con buena ventilación.'},
+ {id:'carlos',t:'Vivienda Carlos y Diana',k:'Vivienda unifamiliar',c:'viviendas',n:3,m:{Uso:'Casa',Ubicación:'Grupo habitacional Aeropuerto'},d:'Vivienda con estar y comedor integrados, cocina independiente, estar-oficina independiente, 4 dormitorios, 4 baños y piscina.'},
+ {id:'guido',t:'Remodelación Guido y Noe',k:'Vivienda unifamiliar',c:'viviendas',n:2,m:{Lugar:'Lambaré',Barrio:'Felicidad'},d:'Vivienda de más de 30 años refaccionada con nuevas terminaciones para actualizar su imagen y mejorar la calidad de los ambientes existentes.',cover:2},
+ {id:'br',t:'Estación de servicio BR',k:'Gasolinera y tienda express',c:'comercial',n:4,m:{Uso:'Comercial',Ubicación:'Centro de San Lorenzo'},d:'Trabajos de remodelación, arreglo completo del piso de hormigón armado y ampliación de la tienda.',cover:2},
+];
+const CATS=[['todos','Todos'],['viviendas','Viviendas'],['edificios','Edificios'],['oficinas','Oficinas y clínicas'],['comercial','Comercial'],['stands','Stands']];
+const S=[
+ ['A','Anteproyectos y proyectos ejecutivos','Diseño desde la idea hasta los planos completos para construir.'],
+ ['F','Fiscalización y dirección de obras','Control técnico, de plazos y de calidad en cada etapa.'],
+ ['C','Construcción','Ejecución de obra nueva y remodelaciones llave en mano.'],
+ ['D','Documentación municipal y bancaria','Planos y carpetas para aprobación municipal y créditos.'],
+ ['I','Peritajes y tasaciones','Informes de perito fiscal y avalúo de inmuebles.'],
+ ['S','Diseño y montaje de stands','Stands para ferias, congresos y eventos de marca.'],
+];
+const $=s=>document.querySelector(s);
+const img=(id,i)=>`img/${id}-${i}.jpg`;
+const card=p=>`<a class="card" href="#${p.id}"><img loading="lazy" src="${img(p.id,p.cover||1)}" alt="${p.t}"><span class="tag">${CATS.find(c=>c[0]==p.c)[1]}</span><div><h3>${p.t}</h3><p>${p.k} · ${Object.values(p.m)[1]||Object.values(p.m)[0]}</p></div></a>`;
+$('#nProj').textContent=P.length;
+$('#featured').innerHTML=P.filter(p=>p.f).map(card).join('');
+const svc=s=>`<div><i>${s[0]}</i><span><h3>${s[1]}</h3><p>${s[2]}</p></span></div>`;
+$('#svcHome').innerHTML=S.slice(0,3).map(svc).join('');
+$('#svcAll').innerHTML=S.map(svc).join('');
+let cat='todos';
+try{cat=localStorage.getItem('vf-cat')||'todos'}catch(e){}
+function drawGrid(){
+ $('#chips').innerHTML=CATS.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]==cat}">${c[1]}</button>`).join('');
+ $('#grid').innerHTML=P.filter(p=>cat=='todos'||p.c==cat).map(card).join('');
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('vf-cat',cat)}catch(e){}drawGrid()});
+drawGrid();
+$('#fType').innerHTML=['Proyecto de vivienda','Remodelación','Edificio o local comercial','Oficina o clínica','Dirección de obra / construcción','Peritaje o tasación','Stand para evento','Otro'].map(o=>`<option>${o}</option>`).join('');
+function waText(){
+ const n=$('#fName').value.trim(),t=$('#fType').value,pl=$('#fPlace').value.trim(),m=$('#fMsg').value.trim();
+ let s=`Hola Vanessa${n?', soy '+n:''}. Me gustaría pedir un presupuesto para: ${t}.`;
+ if(pl)s+=` Ubicación: ${pl}.`;if(m)s+=` ${m}`;
+ $('#fSend').href=`https://wa.me/${WA}?text=${encodeURIComponent(s)}`;
+}
+['input','change'].forEach(ev=>$('#quote').addEventListener(ev,waText));
+$('#quote').addEventListener('submit',e=>e.preventDefault());
+waText();
+const hi=`https://wa.me/${WA}?text=${encodeURIComponent('Hola Vanessa, vi tu portafolio y quisiera hacerte una consulta.')}`;
+$('#waTop').href=hi;$('#waLink').href=hi;
+
+/* detail */
+const sh=$('#sheet'),sl=$('#slides');let cur=null,last='proyectos';
+function openP(p){
+ cur=p;$('#sBar').textContent=p.t;$('#sTitle').textContent=p.t;$('#sKind').textContent=p.k;$('#sText').textContent=p.d;
+ $('#sMeta').innerHTML=Object.entries(p.m).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('');
+ const ids=Array.from({length:p.n},(_,i)=>i+1);
+ sl.innerHTML=ids.map(i=>`<figure><img src="${img(p.id,i)}" alt="${p.t}, foto ${i} de ${p.n}"></figure>`).join('');
+ $('#thumbs').innerHTML=ids.map(i=>`<button data-i="${i-1}" aria-label="Foto ${i}"><img src="${img(p.id,i)}" alt=""></button>`).join('');
+ $('#sAsk').onclick=()=>{$('#fType').value=p.c=='stands'?'Stand para evento':p.c=='oficinas'?'Oficina o clínica':p.c=='edificios'||p.c=='comercial'?'Edificio o local comercial':/emodel/.test(p.k+p.t)?'Remodelación':'Proyecto de vivienda';$('#fMsg').value=`Vi el proyecto "${p.t}" y me gustaría algo similar.`;waText()};
+ sh.classList.add('on');sh.scrollTop=0;sl.scrollLeft=0;document.body.style.overflow='hidden';upd();$('#sClose').focus({preventScroll:true});
+}
+function closeP(){sh.classList.remove('on');document.body.style.overflow='';cur=null}
+const idx=()=>Math.round(sl.scrollLeft/sl.clientWidth);
+function upd(){if(!cur)return;const i=idx();$('#sCount').textContent=`${i+1} / ${cur.n}`;document.querySelectorAll('#thumbs button').forEach((b,j)=>j==i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+const go=i=>{if(!cur)return;i=(i+cur.n)%cur.n;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})};
+sl.addEventListener('scroll',()=>requestAnimationFrame(upd));
+$('#sPrev').onclick=()=>go(idx()-1);$('#sNext').onclick=()=>go(idx()+1);
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('#sClose').onclick=()=>{location.hash=last};
+document.addEventListener('keydown',e=>{if(!cur)return;if(e.key=='Escape')location.hash=last;if(e.key=='ArrowLeft')go(idx()-1);if(e.key=='ArrowRight')go(idx()+1)});
+
+const VIEWS=['inicio','proyectos','servicios','contacto'];
+function route(){
+ const h=location.hash.slice(1)||'inicio';const p=P.find(x=>x.id==h);
+ if(p){openP(p);return}
+ const was=cur;closeP();const v=VIEWS.includes(h)?h:'inicio';const same=was&&v==last;last=v;
+ document.querySelectorAll('section[data-view]').forEach(s=>s.classList.toggle('on',s.dataset.view==v));
+ document.querySelectorAll('.tabs a,.bar nav a').forEach(a=>a.getAttribute('href')=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(!same)scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
